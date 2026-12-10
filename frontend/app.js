@@ -1,9 +1,9 @@
 // The dashboard: asks the API for data and shows it on the page.
 // API_BASE comes from config.js, which index.html loads first.
 
-const message = document.querySelector("#status");
+const message = document.querySelector("#message");
 const accountsList = document.querySelector("#accounts");
-const transactionsBody = document.querySelector("#transactions");
+const transactionsBody = document.querySelector("#transactions tbody");
 const form = document.querySelector("#new-transaction");
 
 // Sends one request to the API and returns the JSON of its answer.
