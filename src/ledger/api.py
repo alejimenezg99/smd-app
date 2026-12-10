@@ -22,8 +22,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="ledger", lifespan=lifespan)
 
-# The web page is served from another origin (another port), so the browser
-# asks the API for permission. Only these origins get it.
+# The origins of the web pages that may call this API from a browser.
 CORS_ORIGINS = ["http://localhost:5500", "http://127.0.0.1:5500"]
 
 app.add_middleware(
