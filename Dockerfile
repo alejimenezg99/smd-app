@@ -1,8 +1,10 @@
-FROM ghcr.io/astral-sh/uv:python3.14-bookworm-slim
+# A fixed base image: uv 0.12.9 and Python 3.14 on Debian trixie.
+FROM ghcr.io/astral-sh/uv:0.12.9-python3.14-trixie-slim
 
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     UV_PYTHON_DOWNLOADS=never \
+    PYTHONUNBUFFERED=1 \
     PATH="/app/.venv/bin:$PATH"
 
 WORKDIR /app
