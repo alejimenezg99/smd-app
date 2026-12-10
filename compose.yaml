@@ -16,16 +16,16 @@ services:
       - "5432:5432"
     environment:
       POSTGRES_USER: ledger
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in the file .env}
       POSTGRES_DB: ledger
     volumes:
       # PostgreSQL 18 keeps its data in a versioned folder under this path.
       - pgdata:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ledger -d ledger"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
+      interval: 2s
+      timeout: 5s
+      retries: 15
 
   web:
     image: nginx:1.29-alpine
@@ -33,6 +33,8 @@ services:
       - "8080:80"
     volumes:
       - ./frontend:/usr/share/nginx/html:ro
+    depends_on:
+      - api
 
 volumes:
   pgdata:
