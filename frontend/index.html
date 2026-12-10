@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ledger</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Ledger</h1>
+      <p id="status" role="status"></p>
+
+      <section>
+        <h2>Balances</h2>
+        <ul id="accounts"></ul>
+      </section>
+
+      <section>
+        <h2>Add a transaction</h2>
+        <form id="new-transaction">
+          <label>Date <input type="date" name="date" required /></label>
+          <label>Account <input type="text" name="account" required /></label>
+          <label>Description <input type="text" name="description" required /></label>
+          <label>Category <input type="text" name="category" required /></label>
+          <label>Amount <input type="text" name="amount" inputmode="decimal" required /></label>
+          <button type="submit">Add</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Transactions</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Id</th>
+              <th>Date</th>
+              <th>Account</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th class="amount">Amount</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="transactions"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -92,3 +92,36 @@ def test_delete_a_transaction(client):
     response_2 = client.get("/api/transactions/1")
 
     assert response_2.status_code == 404
+
+
+def test_an_allowed_origin_gets_the_cors_header(client):
+    origin = "http://localhost:5500"
+
+    response = client.get("/api/accounts", headers={"Origin": origin})
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == origin
+
+
+def test_an_unknown_origin_gets_no_cors_header(client):
+    response = client.get("/api/accounts", headers={"Origin": "http://evil.example"})
+
+    assert response.status_code == 200
+    assert "access-control-allow-origin" not in response.headers
+
+
+def test_the_preflight_of_a_post_is_accepted(client):
+    origin = "http://localhost:5500"
+
+    response = client.options(
+        "/api/transactions",
+        headers={
+            "Origin": origin,
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == origin
+    assert "POST" in response.headers["access-control-allow-methods"]
